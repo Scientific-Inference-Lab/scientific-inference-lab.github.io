@@ -1,13 +1,5 @@
 [
   {
-    "id": "neural-differential-equations-ksc-2026",
-    "date": "2026-12-23",
-    "category": "Talk",
-    "title": "Neural differential equations tutorial at KSC 2026",
-    "text": "YongKyung Oh will present A Practical Guide to Neural Differential Equations. The conference program also lists his talk on learning reliable dynamics from imperfect observations and a presentation on DualDynamics.",
-    "tutorialId": "ksc-2026"
-  },
-  {
     "id": "kiie-wooheon-selection",
     "date": "2026-12-03",
     "category": "Award",
