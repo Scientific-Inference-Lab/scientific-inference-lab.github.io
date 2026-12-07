@@ -14,6 +14,7 @@ const compactLabels = [
   [/Joint Conference on Artificial Intelligence/, 'IJCAI'],
   [/Learning Representations/, 'ICLR'],
   [/Data Mining Workshops/, 'ICDMW'],
+  [/IEEE International Conference on Big Data/, 'IEEE Big Data'],
   [/IISE Annual Conference/, 'IISE'],
 ];
 const fullTitles = new Map([

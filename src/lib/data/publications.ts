@@ -8,7 +8,7 @@ export interface Publication {
   venueName: string;
   year: number;
   date?: string;
-  dateType?: 'publication' | 'presentation';
+  dateType?: 'publication' | 'presentation' | 'preprint';
   publishedOnline?: string;
   order: number;
   category: 'conference' | 'journal';

@@ -1,5 +1,37 @@
 [
   {
+    "id": "oh_tc_gnn_flow_2026",
+    "canonicalKey": "oh_tc_gnn_flow_2026",
+    "title": "TC-GNN-Flow: Relational Coupling Flows with Calibrated Intervals for Traffic Forecasting",
+    "authors": [
+      "YongKyung Oh"
+    ],
+    "venue": "IEEE Big Data",
+    "venueName": "2026 IEEE International Conference on Big Data",
+    "year": 2026,
+    "date": "2026-12-01",
+    "dateType": "preprint",
+    "order": 28,
+    "category": "conference",
+    "status": "accepted",
+    "type": "Preprint",
+    "url": "https://arxiv.org/abs/2612.02281",
+    "codeUrl": "https://github.com/yongkyung-oh/TC-GNN-Flow",
+    "links": [
+      {
+        "type": "arxiv",
+        "url": "https://arxiv.org/abs/2612.02281"
+      },
+      {
+        "type": "code",
+        "url": "https://github.com/yongkyung-oh/TC-GNN-Flow"
+      }
+    ],
+    "bibtex": null,
+    "apa": null,
+    "bibtexEntryType": null
+  },
+  {
     "id": "oh_silent_2026",
     "canonicalKey": "oh_silent_2026",
     "aliases": [

@@ -256,7 +256,10 @@ test('publication order uses explicit canonical dates then upstream order', () =
   for (const publication of publications) {
     if (!publication.date) continue;
     if (publication.dateType === 'publication') assert(publication.bibtex?.includes(publication.date), `${publication.id}: date is not explicit in the canonical citation`);
-    else assert.equal(publication.dateType, 'presentation', `${publication.id}: missing date source`);
+    else if (publication.dateType === 'preprint') {
+      assert.equal(publication.type, 'Preprint');
+      assert(publication.links.some(link => link.type === 'arxiv' && link.url === publication.url));
+    } else assert.equal(publication.dateType, 'presentation', `${publication.id}: missing date source`);
     assert.equal(Number(publication.date.slice(0,4)), publication.year);
     assert(!/-00/.test(publication.date), `${publication.id}: unknown month/day must not become a date`);
   }

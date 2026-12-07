@@ -11,6 +11,30 @@
     ]
   },
   {
+    "id": "tc-gnn-flow-preprint",
+    "date": "2026-12-02",
+    "category": "Publication",
+    "title": "TC-GNN-Flow preprint on traffic forecasting",
+    "text": "YongKyung Oh’s solo-authored paper, accepted at IEEE Big Data 2026, uses learned graph relationships and calibrated prediction intervals to forecast traffic across sensor networks.",
+    "source": [
+      {
+        "label": "arXiv preprint",
+        "url": "https://arxiv.org/abs/2612.02281"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/yongkyung-oh/TC-GNN-Flow"
+      }
+    ]
+  },
+  {
+    "id": "snu-data-science-colloquium",
+    "date": "2026-11-27",
+    "category": "Talk",
+    "title": "YongKyung Oh gives a data science colloquium at Seoul National University",
+    "text": "In “Learning Reliable Dynamics from Imperfect Observations,” he discussed how to model systems from irregular observations and evaluate those models under changing observation conditions."
+  },
+  {
     "id": "openai-academic-researchers",
     "date": "2026-11-24",
     "category": "Research support",
