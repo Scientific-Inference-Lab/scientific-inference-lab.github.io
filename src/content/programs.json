@@ -3,9 +3,9 @@
     "id": "ai-for-science",
     "title": "AI for Science",
     "shortTitle": "AI for Science",
-    "question": "How can scientific knowledge, observations, and simulation help uncover mechanisms in complex systems?",
-    "summary": "We combine machine learning with scientific knowledge and simulation to discover the mechanisms behind complex systems.",
-    "description": "We combine machine learning with scientific knowledge and simulation to discover the mechanisms behind complex systems.",
+    "question": "What can unevenly sampled light curves tell us about quasar variability?",
+    "summary": "We use machine learning and simulation to test explanations against scientific observations.",
+    "description": "We use machine learning and simulation to test explanations against scientific observations.",
     "agenda": [
       "Inverse problems and system identification",
       "Simulation-based surrogate models",
@@ -24,12 +24,39 @@
     "order": 0
   },
   {
+    "id": "industrial-ai-and-decision-making",
+    "aliases": [
+      "inference-for-decision-making"
+    ],
+    "title": "Industrial AI & Decision-Making",
+    "shortTitle": "Industrial AI & Decision-Making",
+    "question": "How far will congestion spread after a traffic incident?",
+    "summary": "Forecasts and optimization help plan maintenance, allocate resources, and respond to disruptions.",
+    "description": "Forecasts and optimization help plan maintenance, allocate resources, and respond to disruptions.",
+    "agenda": [
+      "Quality, reliability, and predictive maintenance",
+      "Resource allocation",
+      "Production and operations planning"
+    ],
+    "related": [
+      {
+        "id": "oh_grid-based_2024",
+        "label": "Maritime anomaly monitoring"
+      },
+      {
+        "id": "oh_predicting_2026",
+        "label": "Traffic disruption impacts"
+      }
+    ],
+    "order": 1
+  },
+  {
     "id": "continuous-time-modeling",
     "title": "Continuous-Time Modeling",
     "shortTitle": "Continuous-Time Modeling",
-    "question": "How can we learn, forecast, and simulate continuous dynamics from irregular observations?",
-    "summary": "We model continuous dynamics from irregular observations with neural differential equations and account for stability and uncertainty.",
-    "description": "We model continuous dynamics from irregular observations with neural differential equations and account for stability and uncertainty.",
+    "question": "What keeps a learned trajectory stable when observations are sparse?",
+    "summary": "Neural differential equations describe how systems evolve between irregular observations.",
+    "description": "Neural differential equations describe how systems evolve between irregular observations.",
     "agenda": [
       "Neural differential equations",
       "Dynamic system identification and forecasting",
@@ -37,23 +64,23 @@
     ],
     "related": [
       {
-        "id": "oh_flowpath_2026",
-        "label": "FlowPath"
-      },
-      {
         "id": "oh_stable_2024",
         "label": "Stable neural dynamics"
+      },
+      {
+        "id": "oh_flowpath_2026",
+        "label": "FlowPath"
       }
     ],
-    "order": 3
+    "order": 2
   },
   {
     "id": "evidence-centered-ai",
-    "title": "Evidence-Centered AI",
-    "shortTitle": "Evidence-Centered AI",
-    "question": "What comparisons and uncertainty assessments justify an AI claim?",
-    "summary": "We develop principles for judging AI claims by the comparisons, uncertainty analysis, and reproducible evidence that support them.",
-    "description": "We develop principles for judging AI claims by the comparisons, uncertainty analysis, and reproducible evidence that support them.",
+    "title": "Evidence-Centered Evaluation",
+    "shortTitle": "Evidence-Centered Evaluation",
+    "question": "Would the ranking change if one benchmark were left out?",
+    "summary": "We test whether reported gains hold across tasks and where average scores hide failures.",
+    "description": "We test whether reported gains hold across tasks and where average scores hide failures.",
     "agenda": [
       "Validity of comparisons and reproducibility",
       "Uncertainty assessment",
@@ -69,25 +96,30 @@
         "label": "Silent failures"
       }
     ],
-    "order": 2
+    "order": 3
   },
   {
-    "id": "industrial-ai-and-decision-making",
-    "aliases": ["inference-for-decision-making"],
-    "title": "Industrial AI & Decision-Making",
-    "shortTitle": "Industrial AI & Decision-Making",
-    "question": "How can machine learning, optimization, and simulation support operating decisions in industrial systems?",
-    "summary": "We use machine learning, optimization, and simulation to support design and operational decisions in manufacturing, logistics, and service systems.",
-    "description": "We use machine learning, optimization, and simulation to support design and operational decisions in manufacturing, logistics, and service systems.",
+    "id": "structured-reasoning",
+    "title": "Structured Reasoning",
+    "shortTitle": "Structured Reasoning",
+    "question": "Which intermediate claims need to be established for an argument to hold?",
+    "summary": "We study how proofs build on assumptions and how AI models solve problems under constraints.",
     "agenda": [
-      "Quality, reliability, and predictive maintenance",
-      "Resource allocation",
-      "Production and operations planning"
+      "Search for lemmas and counterexamples",
+      "Connections between formal proofs and natural-language arguments",
+      "Tool-assisted problem solving"
     ],
     "related": [
-      { "id": "oh_predicting_2026", "label": "Traffic disruption impacts" },
-      { "id": "oh_grid-based_2024", "label": "Maritime anomaly monitoring" }
+      {
+        "id": "oh_survey-aware_2026",
+        "label": "Inference under complex survey designs"
+      },
+      {
+        "id": "oh_tc_gnn_flow_2026",
+        "label": "Road-network structure and calibrated forecasts"
+      }
     ],
-    "order": 1
+    "order": 4,
+    "description": "We study how proofs build on assumptions and how AI models solve problems under constraints."
   }
 ]

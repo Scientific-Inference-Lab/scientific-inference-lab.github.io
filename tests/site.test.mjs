@@ -388,7 +388,7 @@ test('research directions remain complete and generated illustrations stay out o
   const document = documents.get('/research/');
   const programs = (await json('src/content/programs.json')).sort((a, b) => a.order - b.order);
   const ids = programs.map(program => program.id);
-  assert(ids.length > 0, 'Research directions are present');
+  assert.deepEqual(ids, ["ai-for-science", "industrial-ai-and-decision-making", "continuous-time-modeling", "evidence-centered-ai", "structured-reasoning"]);
   assert.equal(new Set(ids).size, ids.length, 'Research program IDs must be unique');
   const panels = byAttr(document, 'data-program-panel');
   assert.deepEqual(panels.map(panel => attr(panel, 'id')), ids);
@@ -396,7 +396,7 @@ test('research directions remain complete and generated illustrations stay out o
   const index = byTag(main, 'nav').filter(node => attr(node, 'aria-label') === 'Research directions');
   assert.equal(index.length, 1, 'Research needs one named direction index');
   assert.deepEqual(byTag(index[0], 'a').map(node => attr(node, 'href')), ids.map(id => `#${id}`));
-  assert.deepEqual(byAttr(main, 'data-program-link'), byTag(index[0], 'a'), 'All four direction links belong to the one index');
+  assert.deepEqual(byAttr(main, 'data-program-link'), byTag(index[0], 'a'), 'All direction links belong to the one index');
   assert.deepEqual(byTag(main, 'a').filter(node => attr(node, 'href')?.startsWith('#')).map(node => attr(node, 'href')), ids.map(id => `#${id}`), 'Do not restore per-section Next or index-return links');
   assert.equal(all(main, node => ['direction-number', 'section-number'].some(name => (attr(node, 'class') ?? '').split(/\s+/).includes(name))).length, 0, 'Peer research directions must not display ordinal numbers');
   const inquiry = byTag(main, 'a').filter(node => attr(node, 'href') === '/contact/');
@@ -404,7 +404,7 @@ test('research directions remain complete and generated illustrations stay out o
   assert(panels.every(panel => !byTag(panel, 'a').includes(inquiry[0])), 'The inquiry follows the complete research document, not an individual direction');
   const mainNodes = all(main, node => Boolean(node.tagName));
   const lastPanelNodes = all(panels.at(-1), node => Boolean(node.tagName));
-  assert(mainNodes.indexOf(inquiry[0]) > Math.max(...lastPanelNodes.map(node => mainNodes.indexOf(node))), 'The inquiry must follow all four sections');
+  assert(mainNodes.indexOf(inquiry[0]) > Math.max(...lastPanelNodes.map(node => mainNodes.indexOf(node))), 'The inquiry must follow all sections');
   const home = documents.get('/');
 
   const homeIntro = byTag(home, 'header').find(node => attr(node, 'class')?.split(/\s+/).includes('home-intro'));
@@ -433,9 +433,14 @@ test('research directions remain complete and generated illustrations stay out o
     assert(!content(panel).includes(program.summary), `${id}: the Home description is not repeated on Research`);
     const agenda = byAttr(panel, 'aria-labelledby', `agenda-${id}`)[0];
     const related = byAttr(panel, 'aria-labelledby', `work-${id}`)[0];
-    assert(agenda?.tagName === 'section' && related?.tagName === 'section', `${id}: agenda and publication evidence need separate named sections`);
+    assert(agenda?.tagName === 'section', `${id}: expected a named research agenda`);
     assert.equal(content(byTag(agenda, 'h3')[0]), 'Research agenda');
-    assert.equal(content(byTag(related, 'h3')[0]), 'Related publications');
+    if (program.related.length) {
+      assert(related?.tagName === 'section', `${id}: expected a named publications section`);
+      assert.equal(content(byTag(related, 'h3')[0]), 'Related publications');
+    } else {
+      assert.equal(related, undefined, `${id}: hide an empty publications section`);
+    }
     for (const topic of program.agenda ?? []) assert(content(agenda).includes(topic), `${id}: research agenda item missing`);
     for (const alias of program.aliases ?? []) assert.equal(byAttr(panel, 'id', alias).length, 1, `${id}: no-JS legacy fragment missing`);
     const homeLink = byTag(homeDirections, 'a').find(node => attr(node, 'href') === `/research/#${id}`);
@@ -451,10 +456,10 @@ test('research directions remain complete and generated illustrations stay out o
     const expectedPublications = program.related.map(paper => `/publications/#${paper.id}`);
     assert.equal(publicationLinks.length, program.related.length, `${id}: all related publications`);
     assert.deepEqual(publicationLinks, expectedPublications, `${id}: render the related publication destinations`);
-    assert.deepEqual(byTag(related, 'a').map(node => attr(node, 'href')), expectedPublications, `${id}: linked evidence belongs in the related-publications section`);
+    assert.deepEqual(related ? byTag(related, 'a').map(node => attr(node, 'href')) : [], expectedPublications, `${id}: linked evidence belongs in the related-publications section`);
   }
   assert.equal(byAttr(homeDirections, 'role', 'tab').length, 0, 'Home directions are native destinations, not a second selector');
-  assert.equal(byAttr(document, 'role', 'tab').length, 0, 'Research must expose all four sections without selection');
+  assert.equal(byAttr(document, 'role', 'tab').length, 0, 'Research must expose all sections without selection');
 });
 
 test('the official wordmark is the full name in Pretendard 700, black, from the shipped Pretendard asset', async () => {
@@ -554,7 +559,7 @@ const meta = (document, key) => byTag(document, 'meta').filter(node => attr(node
 test('search metadata and structured data restate the visible site', async () => {
   const records = await json('src/content/publications.json');
   const researchTitles = (await json('src/content/programs.json')).sort((a, b) => a.order - b.order).map(program => program.title);
-  const fieldEnumeration = 'AI for Science, industrial AI and decision-making, evidence-centered AI, and continuous-time modeling';
+  const fieldEnumeration = 'AI for Science, industrial AI and decision-making, continuous-time modeling, evidence-centered evaluation, and structured reasoning';
   const publicationIds = new Set(byAttr(documents.get('/publications/'), 'data-publication').map(node => attr(node, 'id')));
   for (const [route, document] of documents) {
     const title = content(byTag(document, 'title')[0]);

@@ -5,7 +5,7 @@
   import LinkedTitle from './LinkedTitle.svelte';
 
   type Entry = Program & {
-    papers: (Pick<Publication, 'id' | 'title' | 'venue' | 'year' | 'recognition'> & { context: string })[];
+    papers: (Pick<Publication, 'id' | 'title' | 'venue' | 'year' | 'recognition' | 'status'> & { context: string })[];
     support?: string[];
   };
   let { programs }: { programs: Entry[] } = $props();
@@ -42,23 +42,25 @@
           </header>
 
           <div class="direction-detail">
-            <section class="current-work" aria-labelledby={'work-' + program.id}>
-              <h3 id={'work-' + program.id}>Related publications</h3>
-              <ul class="related-papers">
-                {#each program.papers as paper, paperIndex}
-                  <li data-featured-evidence={paperIndex === 0 ? '' : undefined}>
-                    <p class="paper-context">{paper.context}</p>
-                    <h4>
-                      <a class="paper-title" href={'/publications/#' + paper.id}><LinkedTitle title={paper.title} /></a>
-                    </h4>
-                    <p class="paper-meta">
-                      <span>{paper.venue} {paper.year}</span>
-                      {#if paper.recognition}<span class="recognition">{paper.recognition}</span>{/if}
-                    </p>
-                  </li>
-                {/each}
-              </ul>
-            </section>
+            {#if program.papers.length}
+              <section class="current-work" aria-labelledby={'work-' + program.id}>
+                <h3 id={'work-' + program.id}>Related publications</h3>
+                <ul class="related-papers">
+                  {#each program.papers as paper, paperIndex}
+                    <li data-featured-evidence={paperIndex === 0 ? '' : undefined}>
+                      <p class="paper-context">{paper.context}</p>
+                      <h4>
+                        <a class="paper-title" href={'/publications/#' + paper.id}><LinkedTitle title={paper.title} /></a>
+                      </h4>
+                      <p class="paper-meta">
+                        <span>{paper.venue} {paper.year}{paper.status === 'accepted' ? ' · Accepted' : ''}</span>
+                        {#if paper.recognition}<span class="recognition">{paper.recognition}</span>{/if}
+                      </p>
+                    </li>
+                  {/each}
+                </ul>
+              </section>
+            {/if}
             <section class="research-agenda" aria-labelledby={'agenda-' + program.id}>
               <h3 id={'agenda-' + program.id}>Research agenda</h3>
               <ul>{#each program.agenda ?? [] as topic}<li>{topic}</li>{/each}</ul>

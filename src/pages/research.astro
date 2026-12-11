@@ -11,7 +11,7 @@ const entries = programs.map(program => ({
   ...program,
   papers: program.related.map(r => {
     const paper = publications.find(p => p.id === r.id)!;
-    return { id: paper.id, title: paper.title, venue: paper.venue, year: paper.year, recognition: paper.recognition, context: r.label };
+    return { id: paper.id, title: paper.title, venue: paper.venue, year: paper.year, recognition: paper.recognition, status: paper.status, context: r.label };
   }),
   support: program.id === 'continuous-time-modeling' ? [
     `KISTI awarded computing time on HANGANG (${kisti.period}) to a Pusan National University project led by YongKyung Oh on the robustness of neural differential equations to missing observations and irregular sampling.`,
