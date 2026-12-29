@@ -34,15 +34,15 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --color-paper: #ffffff;
-  --color-canvas: #eef3f7;
-  --color-ink: #001b55;
+  --color-canvas: #f6f8f9;
+  --color-ink: #14191f;
   --color-body: #333333;
-  --color-muted: #4a637d;
-  --color-action: #005baa;
-  --color-action-soft: #e8f4fa;
+  --color-muted: #4b5563;
+  --color-action: #1b4d5e;
+  --color-action-soft: #e6eff2;
   --color-recognition: #855300;
   --color-recognition-soft: #fff4d6;
-  --color-line: #e5e7eb;
+  --color-line: #e2e5e9;
   --ease-state: cubic-bezier(.2,.7,.2,1);
   --duration-state: 180ms;
 }

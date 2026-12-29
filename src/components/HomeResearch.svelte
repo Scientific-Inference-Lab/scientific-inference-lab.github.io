@@ -50,7 +50,7 @@
     margin-top: 1.5rem;
   }
   .research-layer { border: 1px solid var(--color-line); }
-  .aims { background: var(--color-canvas); }
+  .foundations { background: var(--color-canvas); }
   .research-layer h3 {
     padding: .875rem var(--layer-padding) .125rem;
     color: var(--color-muted);

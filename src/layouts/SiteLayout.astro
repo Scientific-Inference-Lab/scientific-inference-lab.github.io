@@ -23,7 +23,7 @@ const imageUrl = image ? new URL(image, site.url).href : undefined;
 const defaultSocialImage = new URL('/og-image.png', site.url);
 const socialImage = imageUrl ? new URL(imageUrl) : defaultSocialImage;
 const usesWordmark = socialImage.href === defaultSocialImage.href;
-const socialImageAlt = usesWordmark ? 'Scientific Inference Lab wordmark' : (imageAlt ?? pi.photoAlt);
+const socialImageAlt = usesWordmark ? 'Scientific Inference Lab — Pusan National University' : (imageAlt ?? pi.photoAlt);
 // GA4 runs only on the production host, so local QC, previews
 // and dev servers send nothing to Google.
 const analyticsLoader = `if (location.hostname === ${JSON.stringify(analytics.hostname)}) {
@@ -48,6 +48,7 @@ const graph = kind ? structuredData(kind, { path: Astro.url.pathname, title: doc
     <meta name="description" content={description} />
     {!notFound && <meta name="google-site-verification" content="PN_ccdokWReXFr8M382twvv15eqs339fRexkeBM66ls" />}
     {!notFound && <link rel="canonical" href={canonical} />}<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     {notFound && <meta name="robots" content="noindex, nofollow" />}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     {!notFound && <link rel="describedby" type="text/plain" href="/llms.txt" />}
@@ -94,7 +95,7 @@ const graph = kind ? structuredData(kind, { path: Astro.url.pathname, title: doc
   </body>
 </html>
 <style>
-  .site-footer { background: var(--color-canvas); margin-top: 5rem; padding-block: 2.5rem 1.5rem; }
+  .site-footer { background: var(--color-paper); border-top: 1px solid var(--color-line); margin-top: 5rem; padding-block: 2.5rem 1.5rem; }
   .footer-body { container: footer-layout / inline-size; }
   .footer-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 2rem; align-items: start; }
   .footer-identity,.footer-contact { min-width: 0; }
