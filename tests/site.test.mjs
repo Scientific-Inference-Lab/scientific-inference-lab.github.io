@@ -191,7 +191,7 @@ test('the imported public inventory retains complete titles, author order and me
 
 });
 
-test('Discovery metadata stays concise, canonical and consistent with sharing metadata', () => {
+test('Discovery metadata stays concise, canonical and consistent with sharing metadata', async () => {
   for (const [route, doc] of documents) {
     const head = byTag(doc, 'head')[0];
     const title = content(byTag(head, 'title')[0]).trim();
@@ -199,7 +199,19 @@ test('Discovery metadata stays concise, canonical and consistent with sharing me
     assert.equal(descriptions.length, 1, `${route}: one description`);
     const description = attr(descriptions[0], 'content');
     assert(title.length <= 40, `${route}: title should fit the 40-character title limit`);
-    assert(description.length <= 80, `${route}: description should fit the 80-character description limit`);
+    const descriptionLimit = route === '/' ? 160 : 80;
+    assert(description.length <= descriptionLimit, `${route}: description should fit its character limit`);
+    assert.deepEqual(meta(doc, 'theme-color'), ['#ffffff']);
+    for (const field of ['title', 'description', 'image', 'image:alt']) {
+      assert.equal(meta(doc, `og:${field}`).length, 1, `${route}: one Open Graph ${field}`);
+      assert.deepEqual(meta(doc, `twitter:${field}`), meta(doc, `og:${field}`), `${route}: consistent X ${field}`);
+    }
+    const [image] = meta(doc, 'og:image');
+    assert.equal(new URL(image).origin, origin, route);
+    const png = await readFile(path.join(root, 'dist', new URL(image).pathname.slice(1)));
+    assert.equal(png.toString('ascii', 12, 16), 'IHDR', `${route}: share image is a PNG`);
+    assert.deepEqual(meta(doc, 'og:image:width'), [String(png.readUInt32BE(16))], route);
+    assert.deepEqual(meta(doc, 'og:image:height'), [String(png.readUInt32BE(20))], route);
     for (const [property, expected] of [['og:title', title], ['og:description', description]]) {
       const matches = byTag(head, 'meta').filter(node => attr(node, 'property') === property);
       assert.equal(matches.length, 1, `${route}: one ${property}`);
@@ -209,6 +221,20 @@ test('Discovery metadata stays concise, canonical and consistent with sharing me
     assert.equal(discovery.length, 1, `${route}: llms discovery`);
     assert.equal(attr(discovery[0], 'href'), '/llms.txt');
   }
+});
+
+test('Home describes all five research directions consistently', async () => {
+  const home = documents.get('/');
+  const [description] = meta(home, 'description');
+  for (const topic of ['AI for science', 'industrial AI and decision-making', 'continuous-time modeling', 'evidence-centered evaluation', 'structured reasoning']) {
+    assert(description.includes(topic));
+  }
+  const block = byTag(home, 'script').find(node => attr(node, 'type') === 'application/ld+json');
+  const graph = JSON.parse(scriptBody(block))['@graph'];
+  for (const type of ['WebSite', 'WebPage']) {
+    assert.equal(graph.find(node => node['@type'] === type).description, description);
+  }
+  assert.match(await readFile(path.join(root, 'README.md'), 'utf8'), /Research spans .*Structured Reasoning\./);
 });
 
 test('Home shows the three latest news items and links to the complete archive', () => {
@@ -294,6 +320,20 @@ test('canonical publication identities and legacy fragments survive the inventor
 });
 
 
+
+test('Publication totals distinguish published works and accepted preprints', () => {
+  const library = documents.get('/publications/');
+  const summary = byAttr(library, 'aria-label', 'About this publication list')[0];
+  assert.equal(content(byTag(summary, 'p')[0]),
+    '29 publications · 14 conference papers · 13 journal articles · 1 book chapter · 1 accepted preprint · 2019–2026');
+  const chapter = publications.find(record => record.url.endsWith('978-981-97-9003-6_7'));
+  assert.equal(chapter.bibtexEntryType, 'incollection');
+  assert.match(chapter.bibtex, /^@incollection\{oh_deep_2025,/);
+  assert.match(chapter.bibtex, /\byear\s*=\s*2025,/);
+  assert.match(chapter.bibtex, /\bdoi\s*=\s*\{10\.1007\/978-981-97-9003-6\\_7\}/);
+  assert.match(chapter.bibtex, /Published online 2024-11-17/);
+  assert.equal(chapter.publishedOnline, '2024-11-17');
+});
 
 test('older-work grouping preserves exact years, records and stable year anchors', () => {
   const library = documents.get('/publications/');
@@ -605,7 +645,10 @@ test('search metadata and structured data restate the visible site', async () =>
   assert.equal(indexGraph.at(-1)['@type'], 'CollectionPage');
   assert.deepEqual(indexGraph.at(-1).mainEntity.itemListElement.map(entry => entry.item['@id']), [`${origin}/people/#pi`]);
   assert.equal(indexGraph.find(item => item['@type'] === 'Person').image, meta(documents.get('/people/'), 'og:image')[0], 'People image must be the visible portrait');
-  const collection = JSON.parse(scriptBody(byTag(documents.get('/publications/'), 'script').find(node => attr(node, 'type') === 'application/ld+json')))['@graph'].at(-1);
+  const publicationGraph = graphOf('/publications/');
+  const software = publicationGraph.filter(node => node['@type'] === 'SoftwareSourceCode');
+  assert.equal(software.length, records.filter(record => record.codeUrl).length);
+  const collection = publicationGraph.at(-1);
   const items = collection.mainEntity.itemListElement.map(entry => entry.item);
   assert.equal(items.length, records.length, 'Every publication is described once');
   for (const item of items) {
@@ -613,6 +656,9 @@ test('search metadata and structured data restate the visible site', async () =>
     assert(publicationIds.has(id), `${id}: structured article must target a visible record`);
     const record = records.find(entry => entry.id === id);
     assert.equal(item.name, record.title, `${id}: title`);
+    assert(!Object.hasOwn(item, 'codeRepository'), `${id}: article does not declare a software property`);
+    assert.deepEqual(software.filter(node => node.isBasedOn['@id'] === item['@id']).map(node => node.codeRepository),
+      record.codeUrl ? [record.codeUrl] : [], `${id}: source code links to the article`);
     // a CV presentation month is not a publication date.
     const bibtexYear = record.bibtex?.match(/\byear\s*=\s*\{?(\d{4})\}?/i)?.[1];
     const expected = record.status !== 'published' ? undefined : record.publishedOnline ?? (record.dateType === 'publication' ? record.date : bibtexYear);

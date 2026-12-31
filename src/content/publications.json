@@ -425,9 +425,9 @@
         "url": "https://drive.google.com/file/d/1Xl20xFrXKzZQyoQJZHxAKutLO3RbgUzn"
       }
     ],
-    "bibtex": "@inproceedings{oh_deep_2025,\n\tauthor       = {Oh, YongKyung and Kim, Sungil and Bui, Alex A. T.},\n\ttitle        = {Deep Interaction Feature Fusion for Robust Human Activity Recognition},\n\tbooktitle    = {Human Activity Recognition and Anomaly Detection},\n\tpages        = {99-116},\n\tpublisher    = {Springer Nature},\n\taddress      = {Singapore},\n\tyear         = 2025,\n\tdoi          = {10.1007/978-981-97-9003-6\\_7},\n\tdate         = {2025},\n}\n",
+    "bibtex": "@incollection{oh_deep_2025,\n\tauthor       = {Oh, YongKyung and Kim, Sungil and Bui, Alex A. T.},\n\ttitle        = {Deep Interaction Feature Fusion for Robust Human Activity Recognition},\n\tbooktitle    = {Human Activity Recognition and Anomaly Detection},\n\tpages        = {99--116},\n\tpublisher    = {Springer Nature Singapore},\n\taddress      = {Singapore},\n\tyear         = 2025,\n\tdoi          = {10.1007/978-981-97-9003-6\\_7},\n\tdate         = {2025},\n\tnote         = {Published online 2024-11-17},\n}\n",
     "apa": "Oh, Y., Kim, S., & Bui, A. A. T. (2025). Deep Interaction Feature Fusion for Robust Human Activity Recognition. Human Activity Recognition and Anomaly Detection, 99–116. https://doi.org/10.1007/978-981-97-9003-6_7",
-    "bibtexEntryType": "inproceedings"
+    "bibtexEntryType": "incollection"
   },
   {
     "id": "oh_dualdynamics_2025",

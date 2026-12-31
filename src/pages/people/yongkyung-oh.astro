@@ -25,7 +25,7 @@ const awardLinks = Object.fromEntries(pi.awards.flatMap(({ paper }) => {
   return publication ? [[paper, publication.id]] : [];
 }));
 ---
-<SiteLayout title={pi.name} description="YongKyung Oh, principal investigator of Scientific Inference Lab." image={portrait.src}>
+<SiteLayout title={pi.name} description="YongKyung Oh, principal investigator of Scientific Inference Lab." image={portrait}>
   <PageHeader title={pi.name} titleId="pi-name" />
   <PiProfile {pi} {site} {portrait} />
   <Recognition {pi} recognition={selectedRecognition} {awardLinks} />

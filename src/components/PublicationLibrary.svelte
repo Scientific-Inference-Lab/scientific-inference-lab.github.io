@@ -16,6 +16,12 @@
   const recentYears = $derived(years.filter((value) => value >= 2023));
   const earlierPublications = $derived(publications.filter((record) => record.year < 2023));
   const types = $derived([...new Set(publications.map(publicationType))].sort());
+  const summary = $derived([
+    [publications.filter(p => p.status === 'published' && p.category === 'conference' && p.type !== 'Book chapter').length, 'conference paper'],
+    [publications.filter(p => p.status === 'published' && p.type === 'Journal article').length, 'journal article'],
+    [publications.filter(p => p.status === 'published' && p.type === 'Book chapter').length, 'book chapter'],
+    [publications.filter(p => p.status === 'accepted' && p.type === 'Preprint').length, 'accepted preprint'],
+  ] as const);
   const words = $derived(query.trim().toLowerCase().split(/\s+/).filter(Boolean));
   const matching = $derived(publications.filter((record) => {
     const searchText = [record.title, ...record.authors, record.venue, record.venueName, publicationType(record), record.recognition ?? ''].join(' ').toLowerCase();
@@ -127,7 +133,7 @@
     <p class="mt-3 text-body">No papers match the current search and filters.</p>
   </div>
   <aside class="library-note mt-10 pt-5 text-sm text-muted" aria-label="About this publication list">
-    <p class="text-muted">{publications.length} publications · {publications.filter(p => p.category === 'conference').length} conference papers · {publications.filter(p => p.category === 'journal').length} journal articles · {years.at(-1)}–{years[0]}</p>
+    <p class="text-muted">{publications.length} publications · {summary.filter(([count]) => count > 0).map(([count, label]) => `${count} ${label}${count === 1 ? '' : 's'}`).join(' · ')} · {years.at(-1)}–{years[0]}</p>
     <p class="mt-2 text-muted">The principal investigator appears in bold in author lists.</p>
   </aside>
 </section>

@@ -3,7 +3,7 @@ description: Build the site and run its tests.
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v5
+    - uses: actions/setup-node@v7.2.0
       with:
         node-version-file: .nvmrc
         cache: npm

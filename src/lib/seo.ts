@@ -53,7 +53,6 @@ function article(publication: Publication, pi: Content['pi']) {
     ...(published ? { datePublished: published } : {}),
     url: publication.url,
     ...(identifier ? { sameAs: `https://doi.org/${identifier}` } : {}),
-    ...(publication.codeUrl ? { codeRepository: publication.codeUrl } : {}),
   };
 }
 
@@ -82,6 +81,12 @@ export function structuredData(kind: PageKind, page: { path: string; title: stri
   const memberRef = (id: string) => ({ '@id': url(`/people/#member-${id}`) });
   const profilePath = '/people/yongkyung-oh/';
   const topics = programs.map(program => program.title);
+  const sourceCode = kind === 'publications' ? publications.flatMap(publication => publication.codeUrl ? [{
+    '@type': 'SoftwareSourceCode',
+    '@id': publication.codeUrl,
+    codeRepository: publication.codeUrl,
+    isBasedOn: { '@id': url(`/publications/#${publication.id}`) },
+  }] : []) : [];
   const pageTypes: Record<PageKind, string> = { home: 'WebPage', research: 'WebPage', publications: 'CollectionPage', teaching: 'CollectionPage', people: 'CollectionPage', profile: 'ProfilePage', contact: 'ContactPage', news: 'CollectionPage' };
   const webpage = {
     '@type': pageTypes[kind],
@@ -100,7 +105,7 @@ export function structuredData(kind: PageKind, page: { path: string; title: stri
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': ids.website, url: url('/'), name: site.name, description: site.intro, inLanguage: 'en', publisher: { '@id': ids.lab } },
+      { '@type': 'WebSite', '@id': ids.website, url: url('/'), name: site.name, description: site.description, inLanguage: 'en', publisher: { '@id': ids.lab } },
       {
         '@type': 'ResearchOrganization',
         '@id': ids.lab,
@@ -143,6 +148,7 @@ export function structuredData(kind: PageKind, page: { path: string; title: stri
         ...(member.summary ? { description: member.summary } : {}),
         ...(member.links ? { sameAs: Object.values(member.links).filter(Boolean) } : {}),
       })),
+      ...sourceCode,
       webpage,
     ],
   };

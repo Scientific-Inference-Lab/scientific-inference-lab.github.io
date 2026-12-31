@@ -7,8 +7,13 @@ import university from '../lib/assets/university.svg';
 import SiteNavigation from '../components/SiteNavigation.astro';
 import { analytics, jsonLd, structuredData, type PageKind } from '../lib/seo';
 import '../lib/styles/app.css';
-interface Props { title: string; description?: string; image?: string; imageAlt?: string; notFound?: boolean; }
-const { title, description = site.description, image, imageAlt, notFound = false } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  image?: { src: string; width: number; height: number; alt: string };
+  notFound?: boolean;
+}
+const { title, description = site.description, image, notFound = false } = Astro.props;
 const content = await loadContent();
 const { pi } = content;
 const [emailLocal, emailDomain] = pi.email.split('@');
@@ -19,11 +24,13 @@ const documentTitle = home ? site.name : `${title} | ${site.name}`;
 const kinds: Record<string, PageKind> = { '/': 'home', '/research/': 'research', '/publications/': 'publications', '/teaching/': 'teaching', '/people/': 'people', '/people/yongkyung-oh/': 'profile', '/contact/': 'contact', '/news/': 'news' };
 const kind = kinds[Astro.url.pathname];
 if (!kind && !notFound) throw new Error(`No structured-data kind for ${Astro.url.pathname}`);
-const imageUrl = image ? new URL(image, site.url).href : undefined;
-const defaultSocialImage = new URL('/og-image.png', site.url);
-const socialImage = imageUrl ? new URL(imageUrl) : defaultSocialImage;
-const usesWordmark = socialImage.href === defaultSocialImage.href;
-const socialImageAlt = usesWordmark ? 'Scientific Inference Lab — Pusan National University' : (imageAlt ?? pi.photoAlt);
+const socialImage = image ?? {
+  src: '/og-image.png',
+  width: 1200,
+  height: 627,
+  alt: `${site.name} — ${site.institution}`,
+};
+const socialImageUrl = new URL(socialImage.src, site.url);
 // GA4 runs only on the production host, so local QC, previews
 // and dev servers send nothing to Google.
 const analyticsLoader = `if (location.hostname === ${JSON.stringify(analytics.hostname)}) {
@@ -38,12 +45,13 @@ const analyticsLoader = `if (location.hostname === ${JSON.stringify(analytics.ho
 }`;
 // A missing route is not a canonical page or a research entity. Keep the
 // shared navigation/shell without publishing misleading discovery metadata.
-const graph = kind ? structuredData(kind, { path: Astro.url.pathname, title: documentTitle, description }, content, kind === 'people' || kind === 'profile' ? imageUrl : undefined) : undefined;
+const graph = kind ? structuredData(kind, { path: Astro.url.pathname, title: documentTitle, description }, content, image ? socialImageUrl.href : undefined) : undefined;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     {!notFound && <meta name="google-site-verification" content="PN_ccdokWReXFr8M382twvv15eqs339fRexkeBM66ls" />}
@@ -56,13 +64,16 @@ const graph = kind ? structuredData(kind, { path: Astro.url.pathname, title: doc
     <meta property="og:site_name" content={site.name} /><meta property="og:locale" content="en_US" />
     <meta property="og:title" content={documentTitle} />
     <meta property="og:description" content={description} /><meta property="og:type" content={kind === 'profile' ? 'profile' : 'website'} />{!notFound && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={socialImage.href} />
-    {socialImage.pathname.toLowerCase().endsWith('.png') && <meta property="og:image:type" content="image/png" />}
-    {usesWordmark && <meta property="og:image:width" content="1200" />}
-    {usesWordmark && <meta property="og:image:height" content="627" />}
-    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta property="og:image" content={socialImageUrl.href} />
+    {socialImageUrl.pathname.toLowerCase().endsWith('.png') && <meta property="og:image:type" content="image/png" />}
+    <meta property="og:image:width" content={String(socialImage.width)} />
+    <meta property="og:image:height" content={String(socialImage.height)} />
+    <meta property="og:image:alt" content={socialImage.alt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={socialImage.href} />
+    <meta name="twitter:title" content={documentTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl.href} />
+    <meta name="twitter:image:alt" content={socialImage.alt} />
     {graph && <script is:inline type="application/ld+json" set:html={jsonLd(graph)} />}
     {!notFound && <script is:inline set:html={analyticsLoader} />}
   </head>

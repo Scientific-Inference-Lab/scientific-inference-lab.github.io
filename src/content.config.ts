@@ -37,7 +37,7 @@ const publications = defineCollection({
     presentationStatus: z.literal('presented').optional(),
     bibliographyStatus: z.literal('final-metadata-pending').optional(),
     url, codeUrl: url.optional(), links: z.array(z.object({ type: text, url })),
-    bibtex: text.nullable(), apa: text.nullable(), bibtexEntryType: z.enum(['article', 'inproceedings', 'misc']).nullable() }),
+    bibtex: text.nullable(), apa: text.nullable(), bibtexEntryType: z.enum(['article', 'inproceedings', 'incollection', 'misc']).nullable() }),
 });
 const people = defineCollection({
   loader: file('src/content/people.json'),

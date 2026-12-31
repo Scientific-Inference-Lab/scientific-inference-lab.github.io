@@ -16,7 +16,7 @@ export const site = {
   url: 'https://scientific-inference-lab.github.io',
   founded: '2026-09-01',
   identity: 'Scientific inference for discovery and decision-making.',
-  description: 'Machine learning for scientific discovery and informed decisions.',
+  description: 'We study AI for science, industrial AI and decision-making, continuous-time modeling, evidence-centered evaluation, and structured reasoning.',
   intro: 'We develop machine learning methods for scientific discovery and informed decisions, grounded in continuous-time modeling and evidence-centered evaluation.',
   scope: 'Scientific Inference Lab develops machine learning methods for scientific discovery and informed decisions. Our research spans AI for Science, industrial AI and decision-making, continuous-time modeling, evidence-centered evaluation, and structured reasoning. We connect scientific knowledge, data, and simulation to understand complex systems, and bring machine learning and optimization together to support decisions in manufacturing, logistics, and service systems. Across these directions, we examine the assumptions, uncertainty, and evidence behind our conclusions.',
 } as const;

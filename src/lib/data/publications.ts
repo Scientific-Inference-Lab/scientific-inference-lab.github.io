@@ -22,7 +22,7 @@ export interface Publication {
   links: { type: string; url: string }[];
   bibtex: string | null;
   apa: string | null;
-  bibtexEntryType: 'article' | 'inproceedings' | 'misc' | null;
+  bibtexEntryType: 'article' | 'inproceedings' | 'incollection' | 'misc' | null;
 }
 
 export const publicationType = (publication: Publication) => publication.type;
